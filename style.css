@@ -1,0 +1,575 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* FIVE FULL-SCREEN PAGES */
+
+.page {
+    min-height: 100vh;
+    padding: 80px 20px 100px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(
+        circle,
+        #260000,
+        #080808 75%
+    );
+
+    animation: pageEnter 0.6s ease;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TEXT */
+
+h1 {
+    color: #FF2020;
+    font-size: clamp(2rem, 7vw, 3.5rem);
+
+    text-shadow: 0 0 25px #C1121F;
+}
+
+h2 {
+    color: #D4AF37;
+}
+
+p {
+    max-width: 600px;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.red {
+    color: #FF3030 !important;
+}
+
+.gold {
+    color: #D4AF37;
+}
+
+/* BUTTONS */
+
+button {
+    padding: 15px 25px;
+    margin: 12px 5px;
+
+    background: linear-gradient(
+        45deg,
+        #750000,
+        #C1121F
+    );
+
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+
+    border: 2px solid #D4AF37;
+    border-radius: 30px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px red;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.navigation {
+    margin-top: 35px;
+}
+
+/* WELCOME SCREEN */
+
+.system-circle {
+    width: 130px;
+    height: 130px;
+
+    border: 4px solid #D4AF37;
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 55px;
+    margin: 30px;
+
+    box-shadow: 0 0 30px #D4AF37;
+
+    animation: pulse 2s infinite alternate;
+}
+
+/* BLUE ARC REACTOR */
+
+.reactor {
+    width: 180px;
+    height: 180px;
+
+    border: 12px solid #00BFFF;
+    border-radius: 50%;
+
+    margin: 30px;
+
+    background: radial-gradient(
+        circle,
+        white,
+        #99FFFF,
+        #00BFFF,
+        #0033AA
+    );
+
+    box-shadow: 0 0 60px #00BFFF;
+
+    animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.08);
+    }
+}
+
+/* THOR */
+
+.hero-icon {
+    font-size: 110px;
+    margin: 30px;
+    filter: drop-shadow(0 0 25px #00BFFF);
+}
+
+/* REALISTIC-STYLE LAYERED CAKE */
+
+.cake {
+    position: relative;
+    width: 280px;
+    height: 340px;
+
+    margin: 20px auto;
+}
+
+.plate {
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+
+    width: 260px;
+    height: 18px;
+
+    background: linear-gradient(
+        #FFF0AA,
+        #D4AF37,
+        #8B6914
+    );
+
+    border-radius: 50%;
+}
+
+.layer {
+    position: absolute;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        90deg,
+        #450000,
+        #B00000,
+        #700000
+    );
+
+    border: 3px solid #D4AF37;
+    border-radius: 12px;
+
+    box-shadow: inset 0 -12px 18px #300000;
+}
+
+.bottom {
+    width: 240px;
+    height: 80px;
+    bottom: 15px;
+}
+
+.middle {
+    width: 200px;
+    height: 70px;
+    bottom: 90px;
+}
+
+.top {
+    width: 160px;
+    height: 65px;
+    bottom: 155px;
+}
+
+.icing {
+    position: absolute;
+    top: -8px;
+    left: -2px;
+
+    width: calc(100% + 4px);
+    height: 20px;
+
+    background: linear-gradient(
+        #FFF2B2,
+        #D4AF37
+    );
+
+    border-radius: 50%;
+}
+
+.layer::after {
+    content: "✦ ✦ ✦";
+    position: absolute;
+
+    bottom: 12px;
+    left: 0;
+    width: 100%;
+
+    color: gold;
+    font-size: 20px;
+    letter-spacing: 8px;
+}
+
+/* CANDLE */
+
+.candle {
+    position: absolute;
+
+    bottom: 218px;
+    left: 130px;
+
+    width: 20px;
+    height: 65px;
+
+    background: repeating-linear-gradient(
+        45deg,
+        white 0 10px,
+        red 10px 20px
+    );
+
+    border-radius: 5px;
+}
+
+.wick {
+    position: absolute;
+
+    bottom: 281px;
+    left: 139px;
+
+    width: 3px;
+    height: 12px;
+    background: #222;
+}
+
+/* FLAME */
+
+.flame {
+    position: absolute;
+
+    bottom: 290px;
+    left: 128px;
+
+    width: 24px;
+    height: 38px;
+
+    background: radial-gradient(
+        ellipse at bottom,
+        white,
+        yellow,
+        orange,
+        red
+    );
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 20px orange,
+        0 0 40px yellow;
+
+    animation: flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker {
+    from {
+        transform: scale(0.9) rotate(-5deg);
+    }
+
+    to {
+        transform: scale(1.1) rotate(5deg);
+    }
+}
+
+/* SMOKE */
+
+.smoke {
+    position: absolute;
+
+    bottom: 290px;
+    left: 133px;
+
+    width: 18px;
+    height: 22px;
+
+    background: rgba(220,220,220,0.7);
+    border-radius: 50%;
+
+    filter: blur(6px);
+
+    animation: smokeRise 2s forwards;
+}
+
+@keyframes smokeRise {
+    to {
+        opacity: 0;
+        transform: translateY(-100px) scale(2);
+    }
+}
+
+/* COUNTDOWN */
+
+#countdown {
+    color: #FF2020;
+    font-size: 45px;
+    font-weight: bold;
+
+    text-shadow: 0 0 20px red;
+}
+
+/* LOVE LETTER */
+
+.letter {
+    max-width: 650px;
+
+    padding: 30px 20px;
+    margin: 25px auto;
+
+    border: 2px solid #D4AF37;
+    border-radius: 20px;
+
+    background: rgba(139, 0, 0, 0.15);
+}
+
+.heart-icon {
+    font-size: 90px;
+    animation: pulse 1.5s infinite alternate;
+}
+
+/* MUSIC CONTROLS */
+
+.music-control {
+    position: fixed;
+    bottom: 12px;
+    right: 12px;
+    z-index: 50;
+}
+
+.music-control button {
+    font-size: 12px;
+    padding: 10px 15px;
+}
+
+/* BALLOONS AND CAKES */
+
+.party-item {
+    position: fixed;
+    bottom: -70px;
+
+    pointer-events: none;
+    z-index: 100;
+
+    animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* IRON MAN FLYING SCENE */
+
+#ironmanScene {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.88);
+
+    z-index: 300;
+
+    overflow: hidden;
+}
+
+#ironmanFlying {
+    position: absolute;
+
+    width: min(250px, 60vw);
+
+    top: 35%;
+    left: 50%;
+
+    filter:
+        drop-shadow(0 0 20px #00BFFF)
+        drop-shadow(0 0 40px #0066FF);
+}
+
+/* FLY INTO THE SCREEN */
+
+.fly-in {
+    animation: ironmanEntrance 3s ease-out forwards;
+}
+
+@keyframes ironmanEntrance {
+
+    0% {
+        transform:
+            translate(-250vw, 100vh)
+            rotate(-25deg)
+            scale(0.3);
+    }
+
+    70% {
+        transform:
+            translate(-50%, -50%)
+            rotate(0deg)
+            scale(1.2);
+    }
+
+    100% {
+        transform:
+            translate(-50%, -50%)
+            rotate(0deg)
+            scale(1);
+    }
+}
+
+/* IRON MAN FLOATING */
+
+.hovering {
+    animation: ironmanHover 2s ease-in-out infinite alternate;
+}
+
+@keyframes ironmanHover {
+
+    from {
+        transform: translate(-50%, -50%) translateY(0);
+    }
+
+    to {
+        transform: translate(-50%, -50%) translateY(-20px);
+    }
+}
+
+/* IRON MAN FLYING AWAY */
+
+.fly-away {
+    animation: ironmanExit 2s ease-in forwards;
+}
+
+@keyframes ironmanExit {
+
+    from {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    to {
+        transform:
+            translate(150vw, -100vh)
+            rotate(20deg)
+            scale(0.3);
+    }
+}
+
+/* BIRTHDAY MESSAGE */
+
+#ironmanMessage {
+    position: absolute;
+
+    bottom: 8%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: min(90%, 500px);
+
+    padding: 20px;
+
+    background: rgba(100, 0, 0, 0.85);
+
+    border: 2px solid #D4AF37;
+    border-radius: 20px;
+
+    box-shadow: 0 0 30px #C1121F;
+
+    animation: messageAppear 1s ease forwards;
+}
+
+#ironmanMessage p {
+    font-size: 16px;
+}
+
+@keyframes messageAppear {
+
+    from {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fly-in,
+    .hovering,
+    .fly-away,
+    #ironmanMessage {
+        animation: none;
+    }
+}

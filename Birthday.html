@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday | I Love You 3000</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<audio id="birthdayMusic" loop>
+    <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1: WELCOME -->
+
+<section class="page" id="page1">
+
+    <h1 class="gold">J.A.R.V.I.S SYSTEM</h1>
+
+    <p class="red">BIRTHDAY PROTOCOL ACTIVATED</p>
+
+    <div class="system-circle">⚡</div>
+
+    <p>A special birthday surprise awaits you.</p>
+
+    <button onclick="initialize()">
+        INITIALIZE BIRTHDAY SURPRISE
+    </button>
+
+</section>
+
+
+<!-- PAGE 2: BIRTHDAY CELEBRATION -->
+
+<section class="page" id="page2" hidden>
+
+    <h1>❤️ HAPPY BIRTHDAY ❤️</h1>
+
+    <div class="reactor"></div>
+
+    <h2>THE UNIVERSE CELEBRATES YOU!</h2>
+
+    <p>
+        Today is your day to shine brighter
+        than the stars.
+    </p>
+
+    <button onclick="celebrate()">
+        🎈 RELEASE BALLOONS
+    </button>
+
+    <div class="navigation">
+        <button onclick="showPage(3)">
+            NEXT ➜
+        </button>
+    </div>
+
+</section>
+
+
+<!-- PAGE 3: SUPERHERO MESSAGE -->
+
+<section class="page" id="page3" hidden>
+
+    <h1>⚡ A MESSAGE FROM ASGARD ⚡</h1>
+
+    <div class="hero-icon">🔨</div>
+
+    <h2>YOU ARE WORTHY!</h2>
+
+    <p>
+        Even the God of Thunder couldn't
+        create a spark as special as you.
+    </p>
+
+    <p>
+        You don't need a hammer or an
+        Arc Reactor to be someone's hero.
+    </p>
+
+    <h2 class="red">YOU ARE ALREADY AMAZING ❤️</h2>
+
+    <div class="navigation">
+        <button onclick="showPage(2)">⬅ BACK</button>
+        <button onclick="showPage(4)">NEXT ➜</button>
+    </div>
+	
+<!-- IRON MAN BIRTHDAY ENTRANCE -->
+
+<div id="ironmanScene" hidden>
+
+    <img
+        src="ironman.jpeg"
+        alt="Iron Man flying"
+        id="ironmanFlying"
+    >
+
+    <div id="ironmanMessage" hidden>
+
+        <h2>🔴 MESSAGE FROM TONY STARK 🔴</h2>
+
+        <p>
+            Birthday protocol successfully activated!
+        </p>
+
+        <p>
+            Even Earth's mightiest heroes
+            are celebrating someone special today.
+        </p>
+
+        <h2 class="red">
+            ❤️ I LOVE YOU 3000 ❤️
+        </h2>
+
+    </div>
+
+</div>
+
+<button onclick="launchIronMan()">
+    🚀 SUMMON IRON MAN
+</button>
+
+</section>
+
+
+<!-- PAGE 4: BIRTHDAY CAKE -->
+
+<section class="page" id="page4" hidden>
+
+    <h1>🎂 MAKE A WISH 🎂</h1>
+
+    <p>
+        Light your candle and make a wish.
+        You have 10 seconds!
+    </p>
+
+    <div class="cake">
+
+        <div class="plate"></div>
+
+        <div class="layer bottom">
+            <div class="icing"></div>
+        </div>
+
+        <div class="layer middle">
+            <div class="icing"></div>
+        </div>
+
+        <div class="layer top">
+            <div class="icing"></div>
+        </div>
+
+        <div class="candle"></div>
+        <div class="wick"></div>
+
+        <div class="flame" id="flame" hidden></div>
+        <div class="smoke" id="smoke" hidden></div>
+
+    </div>
+
+    <div id="countdown">10</div>
+
+    <p id="cakeStatus" role="status">
+        Ready to make your wish?
+    </p>
+
+    <button id="lightButton" onclick="lightCandle()">
+        🔥 LIGHT CANDLE
+    </button>
+
+    <button id="blowButton"
+            onclick="blowCandle()" disabled>
+        💨 BLOW OUT CANDLE
+    </button>
+
+    <div id="wishMessage" hidden>
+        <h2>🎉 WISH GRANTED! 🎉</h2>
+        <p>May your birthday wishes come true!</p>
+    </div>
+
+    <div class="navigation">
+        <button onclick="showPage(3)">⬅ BACK</button>
+        <button onclick="showPage(5)">FINAL SURPRISE ➜</button>
+    </div>
+
+</section>
+
+
+<!-- PAGE 5: FINAL LOVE LETTER -->
+
+<section class="page" id="page5" hidden>
+
+    <h1>❤️ I LOVE YOU 3000 ❤️</h1>
+
+    <div class="heart-icon">❤️</div>
+
+    <div class="letter">
+
+        <h2>ONE FINAL MESSAGE FOR YOU</h2>
+
+        <p>
+            Happy Birthday!
+        </p>
+
+        <p>
+            I wanted to create something
+            different and special for you.
+        </p>
+
+        <p>
+            Something that would make
+            you smile and remind you
+            how amazing you are.
+        </p>
+
+        <p>
+            May this new chapter bring you
+            happiness, success, beautiful
+            memories and everything
+            your heart wishes for.
+        </p>
+
+        <h2 class="red">
+            I LOVE YOU 3000 ❤️
+        </h2>
+
+    </div>
+
+    <button onclick="celebrate()">
+        🎉 ONE LAST CELEBRATION
+    </button>
+
+    <div class="navigation">
+        <button onclick="showPage(4)">⬅ BACK</button>
+        <button onclick="restartExperience()">↻ START AGAIN</button>
+    </div>
+
+</section>
+
+<div class="music-control" id="musicControl" hidden>
+    <button id="musicButton" onclick="toggleMusic()">
+        🔇 PAUSE MUSIC
+    </button>
+</div>
+
+<div id="partyContainer" aria-hidden="true"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
